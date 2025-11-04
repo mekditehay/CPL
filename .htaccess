@@ -1,0 +1,19 @@
+# የመሠረታዊ ደህንነት
+Options -Indexes
+
+# ምስጢር ፋይሎችን መከላከል
+<Files "users.json">
+  Deny from all
+</Files>
+
+<Files "error.log">
+  Deny from all
+</Files>
+
+<Files ".env">
+  Deny from all
+</Files>
+
+# CORS headers (ከወደፊት አጠቃቀም)
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY

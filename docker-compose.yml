@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    ports:
+      - "10000:10000"
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - PORT=10000
+    volumes:
+      - ./users.json:/app/users.json
+      - ./error.log:/app/error.log
+    restart: unless-stopped
